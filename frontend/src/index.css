@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
   --bg: #000000;
   --text: #ffffff;
   --muted: #ffffff;
@@ -11,6 +12,26 @@
   --trust-bg: #000000;
   --trust-border: #3f3f46;
   --trust-text: #ffffff;
+
+  /* CampusGPT Design System Tokens (Dark Only) */
+  --canvas: #06070a;
+  --surface-primary: #0d0e12;
+  --surface-secondary: #13151b;
+  --surface-tertiary: #1a1d24;
+  --surface-hover: #222631;
+  --border-subtle: #1e222b;
+  --border-strong: #2d3340;
+  
+  --ink-primary: #ffffff;
+  --ink-secondary: #94a3b8;
+  --ink-muted: #64748b;
+  --ink-faint: #475569;
+
+  --accent-lime: #c6f432;
+  --accent-sky: #7db7ff;
+  --accent-amber: #f5b544;
+  --accent-coral: #ff5a4f;
+  --accent-emerald: #10b981;
 }
 
 body {

@@ -33,7 +33,7 @@ Update after every prompt. Never mark a feature complete because its UI exists.
 | P01 | Project audit (re-run on HEAD) | Implemented | — | Audit report completed: REPO_AUDIT_2026-11-09.md |
 | P02 | Architecture and database audit | Implemented | — | Audit report completed: `P02_Architecture_and_Database_Audit_Report.md`. Verified all 7 models, 12 migrations, 17 endpoints. PD-07 & PD-14 resolution documented. |
 | P03 | UI reference audit | Implemented | — | Prototype mapped to production routes in `docs/architecture/ui-mapping.md`. All persona routes, shell structure, and tokens cataloged. |
-| P04 | Design system and application shell | Not started | — |
+| P04 | Design system and application shell | Implemented | 2 (Frontend functional) | Built dark Application Shell (`AppShell.jsx`), Tailwind CSS v4 design tokens, accessible UI primitives (`Primitives.jsx`), data-driven navigation (`navigation.js`), and dev showcase (`/app/_ui`). ESLint clean, Vite build clean. |
 | P05 | Role dashboards and navigation (`/app` is a placeholder) | Not started | 1 (placeholder only) |
 | P06 | Student profile | Not started | — |
 | P07 | Attendance incl. face recognition and liveness (required; slice B production enablement waits for PD-10) | Not started | — |

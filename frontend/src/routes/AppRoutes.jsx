@@ -8,6 +8,8 @@ import ForgotPassword from "../features/auth/ForgotPassword";
 import ResetPassword from "../features/auth/ResetPassword";
 import RoleRoute from "../components/RoleRoute";
 import { useTransitionNavigate } from "../features/prototype-visuals/PageTransitionProvider";
+import UIShowcase from "../features/ui-showcase/UIShowcase";
+import { AppShell } from "../components/layout/AppShell";
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated, loading } = useAuth();
@@ -84,6 +86,18 @@ export default function AppRoutes() {
           <RoleRoute allowedRoles={["ADMIN"]}>
             <DashboardPlaceholder roleView="admin" />
           </RoleRoute>
+        }
+      />
+
+      {/* Internal UI Showcase (P04 Component Review) */}
+      <Route
+        path="/app/_ui"
+        element={
+          <ProtectedRoute>
+            <AppShell>
+              <UIShowcase />
+            </AppShell>
+          </ProtectedRoute>
         }
       />
 
