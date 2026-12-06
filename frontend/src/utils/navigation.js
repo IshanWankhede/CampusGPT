@@ -16,14 +16,22 @@ import {
   ShieldAlert,
   Settings,
   User,
+  Clock,
 } from 'lucide-react';
 
 /**
- * Returns clean, authorized navigation items based on user role.
+ * Returns clean, authorized navigation items based on user role and pending status.
  * UX helper only; backend enforces security on every API endpoint.
  */
-export function getNavItemsForRole(role) {
+export function getNavItemsForRole(role, options = {}) {
+  const { isPendingFaculty = false, designations = [] } = options;
   const normalizedRole = (role || '').toUpperCase();
+
+  if (isPendingFaculty) {
+    return [
+      { label: 'Approval Status', path: '/app/faculty', icon: Clock, group: 'Verification' },
+    ];
+  }
 
   if (normalizedRole === 'STUDENT') {
     return [
@@ -42,18 +50,27 @@ export function getNavItemsForRole(role) {
   }
 
   if (normalizedRole === 'FACULTY') {
-    return [
+    const activeCodes = new Set(designations.map((d) => (d.code || '').toUpperCase()));
+    const hasApprovalsAccess =
+      activeCodes.has('HOD') || activeCodes.has('OPPORTUNITIES_COORDINATOR') || activeCodes.has('PLACEMENT_COORDINATOR');
+
+    const items = [
       { label: 'Overview', path: '/app/faculty', icon: LayoutDashboard, group: 'Main' },
       { label: 'Live Attendance', path: '/app/faculty/attendance', icon: ScanFace, group: 'Teaching' },
       { label: 'Timetable', path: '/app/faculty/timetable', icon: Calendar, group: 'Teaching' },
       { label: 'Assignments', path: '/app/faculty/assignments', icon: FileCheck2, group: 'Teaching' },
-      { label: 'Approvals', path: '/app/faculty/approvals', icon: FileCheck2, group: 'Career & Liaison' },
+    ];
+    if (hasApprovalsAccess) {
+      items.push({ label: 'Approvals', path: '/app/faculty/approvals', icon: FileCheck2, group: 'Career & Liaison' });
+    }
+    items.push(
       { label: 'Notices', path: '/app/faculty/notices', icon: Megaphone, group: 'Department' },
       { label: 'Students', path: '/app/faculty/students', icon: Users, group: 'Department' },
       { label: 'Analytics', path: '/app/faculty/analytics', icon: BarChart3, group: 'Department' },
       { label: 'Profile', path: '/app/faculty/profile', icon: User, group: 'Account' },
       { label: 'CampusGPT AI', path: '/app/faculty/chat', icon: Bot, group: 'AI' },
-    ];
+    );
+    return items;
   }
 
   // Admin

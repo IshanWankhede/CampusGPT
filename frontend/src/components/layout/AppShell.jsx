@@ -11,13 +11,14 @@ import { useAuth } from '../../context/AuthContext';
 import { getNavItemsForRole } from '../../utils/navigation';
 import { Badge } from '../ui/Primitives';
 
-export function AppShell({ children }) {
-  const { user, logout } = useAuth();
+export function AppShell({ children, designations = [] }) {
+  const { user, isPendingFaculty, logout } = useAuth();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const role = user?.role || 'STUDENT';
-  const navItems = getNavItemsForRole(role);
+  const badgeRole = isPendingFaculty ? 'PENDING FACULTY' : role;
+  const navItems = getNavItemsForRole(role, { isPendingFaculty, designations });
 
   const handleLogout = async () => {
     await logout();
@@ -38,7 +39,7 @@ export function AppShell({ children }) {
       <div className="md:hidden flex items-center justify-between px-4 py-3 bg-[#0d0e12] border-b border-[#1e222b] sticky top-0 z-40">
         <div className="flex items-center gap-2">
           <span className="font-extrabold text-lg tracking-tight text-white">Campus<span className="text-slate-400">GPT</span></span>
-          <Badge variant="accent" size="sm">{role}</Badge>
+          <Badge variant="accent" size="sm">{badgeRole}</Badge>
         </div>
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -65,7 +66,7 @@ export function AppShell({ children }) {
               Campus<span className="text-slate-400">GPT</span>
             </div>
           </div>
-          <Badge variant="neutral" size="sm">{role}</Badge>
+          <Badge variant="neutral" size="sm">{badgeRole}</Badge>
         </div>
 
         {/* Navigation Groups */}

@@ -2,7 +2,10 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { LandingPage } from "../features/prototype-visuals/LandingPage";
 import { AuthScreen as AuthPage } from "../features/prototype-visuals/AuthScreen";
-import DashboardPlaceholder from "../features/dashboard-placeholder/DashboardPlaceholder";
+import StudentDashboardPage from "../features/dashboards/StudentDashboardPage";
+import FacultyDashboardPage from "../features/dashboards/FacultyDashboardPage";
+import AdminDashboardPage from "../features/dashboards/AdminDashboardPage";
+import ModulePlaceholderPage from "../features/dashboards/ModulePlaceholderPage";
 import VerifyEmail from "../features/auth/VerifyEmail";
 import ForgotPassword from "../features/auth/ForgotPassword";
 import ResetPassword from "../features/auth/ResetPassword";
@@ -68,7 +71,15 @@ export default function AppRoutes() {
         path="/app/student"
         element={
           <RoleRoute allowedRoles={["STUDENT"]}>
-            <DashboardPlaceholder roleView="student" />
+            <StudentDashboardPage />
+          </RoleRoute>
+        }
+      />
+      <Route
+        path="/app/student/*"
+        element={
+          <RoleRoute allowedRoles={["STUDENT"]}>
+            <ModulePlaceholderPage title="Student Workspace" />
           </RoleRoute>
         }
       />
@@ -76,7 +87,15 @@ export default function AppRoutes() {
         path="/app/faculty"
         element={
           <RoleRoute requireFacultyAccess>
-            <DashboardPlaceholder roleView="faculty" />
+            <FacultyDashboardPage />
+          </RoleRoute>
+        }
+      />
+      <Route
+        path="/app/faculty/*"
+        element={
+          <RoleRoute requireFacultyAccess>
+            <ModulePlaceholderPage title="Faculty Workspace" />
           </RoleRoute>
         }
       />
@@ -84,7 +103,15 @@ export default function AppRoutes() {
         path="/app/admin"
         element={
           <RoleRoute allowedRoles={["ADMIN"]}>
-            <DashboardPlaceholder roleView="admin" />
+            <AdminDashboardPage />
+          </RoleRoute>
+        }
+      />
+      <Route
+        path="/app/admin/*"
+        element={
+          <RoleRoute allowedRoles={["ADMIN"]}>
+            <ModulePlaceholderPage title="Administration Workspace" />
           </RoleRoute>
         }
       />
