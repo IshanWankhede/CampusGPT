@@ -81,6 +81,7 @@ class UserResponse(BaseModel):
     full_name: str
     role: UserRole
     college: CollegeName | None = None
+    institution_id: uuid.UUID | None = None
     auth_provider: AuthProvider = AuthProvider.LOCAL
     profile_picture: str | None = None
     is_active: bool

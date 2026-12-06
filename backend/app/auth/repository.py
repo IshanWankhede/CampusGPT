@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 from sqlalchemy import desc, select, update
 from sqlalchemy.orm import Session
 
+from app.models.academic import Institution
 from app.models.login_code import LoginCode
 from app.models.refresh_token import RefreshToken
 from app.models.user import AuthProvider, CollegeName, User, UserRole
@@ -19,6 +20,12 @@ def get_user_by_id(db: Session, user_id: uuid.UUID) -> User | None:
     return db.get(User, user_id)
 
 
+def resolve_institution_id(db: Session, college: CollegeName | None) -> uuid.UUID | None:
+    if college is None:
+        return None
+    return db.scalar(select(Institution.id).where(Institution.code == college.value))
+
+
 def create_user(
     db: Session,
     *,
@@ -28,12 +35,14 @@ def create_user(
     role: str,
     college: CollegeName | None = None,
 ) -> User:
+    institution_id = resolve_institution_id(db, college)
     user = User(
         email=email.lower(),
         hashed_password=hashed_password,
         full_name=full_name.strip(),
         role=role,
         college=college,
+        institution_id=institution_id,
         auth_provider=AuthProvider.LOCAL,
     )
     db.add(user)
@@ -52,12 +61,14 @@ def create_google_user(
     profile_picture: str | None = None,
     role: UserRole = UserRole.STUDENT,
 ) -> User:
+    institution_id = resolve_institution_id(db, college)
     user = User(
         email=email.lower(),
         hashed_password=None,
         full_name=full_name.strip(),
         role=role,
         college=college,
+        institution_id=institution_id,
         auth_provider=AuthProvider.GOOGLE,
         google_id=google_id,
         profile_picture=profile_picture,

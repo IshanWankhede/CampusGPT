@@ -290,6 +290,8 @@ def google_callback(
             return redirect_error("The selected college does not match your registered institution.", clear_cookie=True)
         if not user.college:
             user.college = derived_college
+        if not user.institution_id and user.college:
+            user.institution_id = service.repository.resolve_institution_id(db, user.college)
 
         if not user.google_id:
             logger.info("Linking Google account %s to verified user %s", google_sub, user.email)

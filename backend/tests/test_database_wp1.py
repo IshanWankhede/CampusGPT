@@ -19,6 +19,23 @@ def test_metadata_contains_all_models():
     assert "auth_attempts" in tables, "Table 'auth_attempts' is missing from Base.metadata"
     assert "refresh_tokens" in tables, "Table 'refresh_tokens' is missing from Base.metadata"
     assert "audit_logs" in tables, "Table 'audit_logs' is missing from Base.metadata"
+    for p05_table in (
+        "institutions",
+        "departments",
+        "programs",
+        "branches",
+        "academic_years",
+        "semesters",
+        "subjects",
+        "classes",
+        "student_profiles",
+        "faculty_profiles",
+        "enrolments",
+        "faculty_assignments",
+        "designations",
+        "user_designations",
+    ):
+        assert p05_table in tables, f"Table '{p05_table}' is missing from Base.metadata"
 
     audit_log_cols = {c.name for c in tables["audit_logs"].columns}
     expected_audit_log_cols = {

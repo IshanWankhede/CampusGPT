@@ -1,9 +1,9 @@
 """Alembic Migration DAG & Continuity Tests.
 
 Verifies using Alembic's ScriptDirectory that:
-1. Exactly one head exists and it is '0012'.
+1. Exactly one head exists and it is '0013'.
 2. No branching exists in the migration history.
-3. Continuity from '0012' down to '0001' is complete and unbroken.
+3. Continuity from '0013' down to '0001' is complete and unbroken.
 4. Every revision is resolvable and has consistent down_revision pointers.
 """
 
@@ -28,10 +28,10 @@ def alembic_script_directory() -> ScriptDirectory:
 
 
 def test_migration_dag_single_head(alembic_script_directory: ScriptDirectory):
-    """Verifies that there is exactly one head in the migration graph, and it is 0012."""
+    """Verifies that there is exactly one head in the migration graph, and it is 0013."""
     heads = alembic_script_directory.get_heads()
     assert len(heads) == 1, f"Expected exactly 1 migration head, found {len(heads)}: {heads}"
-    assert heads[0] == "0012", f"Expected migration head to be '0012', got '{heads[0]}'"
+    assert heads[0] == "0013", f"Expected migration head to be '0013', got '{heads[0]}'"
 
 
 def test_migration_dag_single_base(alembic_script_directory: ScriptDirectory):
@@ -42,11 +42,12 @@ def test_migration_dag_single_base(alembic_script_directory: ScriptDirectory):
 
 
 def test_migration_dag_unbroken_continuity(alembic_script_directory: ScriptDirectory):
-    """Verifies complete, linear continuity from head ('0012') to base ('0001')."""
-    revisions = list(alembic_script_directory.walk_revisions(base="base", head="0012"))
+    """Verifies complete, linear continuity from head ('0013') to base ('0001')."""
+    revisions = list(alembic_script_directory.walk_revisions(base="base", head="0013"))
     rev_ids = [r.revision for r in revisions]
 
     expected_revisions = [
+        "0013",
         "0012",
         "0011",
         "0010",
