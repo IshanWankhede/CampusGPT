@@ -6,6 +6,7 @@ from app.auth.router import router as auth_router
 from app.core.config import settings
 from app.core.logging import configure_logging
 from app.core.middleware import CorrelationIdMiddleware
+from app.structure.router import admin_structure_router, structure_router
 
 # Configure structured JSON logging with redaction
 configure_logging()
@@ -32,6 +33,8 @@ app.add_middleware(
 )
 app.include_router(auth_router)
 app.include_router(admin_router)
+app.include_router(admin_structure_router)
+app.include_router(structure_router)
 
 
 @app.get("/health")

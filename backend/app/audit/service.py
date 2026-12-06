@@ -34,6 +34,9 @@ ALLOWED_METADATA_KEYS = {
     "reviewer_email",
     "scope",
     "target_user_id",
+    "institution_id",
+    "code",
+    "designation_code",
 }
 
 
