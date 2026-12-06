@@ -24,18 +24,16 @@ PostgreSQL only. SQLAlchemy 2.x models; Alembic **additive** migrations; UUID pr
 | `audit_logs` | WP11 | id, actor_id, action, target_type, target_id, outcome, ip_hash, request_id, metadata JSON, created_at (append-only) |
 | `otp_verifications.verified_at` | WP2 | nullable timestamptz; set only on successful verification |
 
-## 4. Proposed academic structure (Stage 1)
+## 4. Academic structure (Stage 1 — IMPLEMENTED in P05, rev `0013`)
 | Object | Decision / phase | Shape |
 |---|---|---|
-| `institutions` | PD-07 | id, name, college_code — only if multi-tenant is chosen |
-| `departments / branches / programs` | P05 | id, name, (institution_id per PD-07), parent keys |
-| `academic_years / semesters / terms` | P05 | id, label, starts_on, ends_on |
-| `subjects` | P05 | id, code, name, credits, branch_id, semester_id |
-| `classes` | P05 | id, name, branch_id, academic_year_id, semester_id |
-| `enrolments` | P05 | id, student_id, class_id, term_id; UNIQUE(student_id, class_id, term_id) |
-| `designations / user_designations` | PD-14 | configurable HOD/Dean/Coordinator scopes |
-
-Institution scoping: until PD-07 is decided, design new tables so that adding an `institution_id` column later is a single additive migration with a backfill from `users.college`.
+| `institutions` | PD-07 (Option B) | id, code UNIQUE (`COEP`/`PICT`/`VIT`), name, is_active, created_at, updated_at; `users.institution_id` nullable FK backfilled from `users.college` |
+| `departments` / `programs` / `branches` | P05 | id, institution_id FK, code, name, parent FKs (`department_id`, `program_id`) |
+| `academic_years` / `semesters` | P05 | id, institution_id FK, label/number, starts_on, ends_on, is_current |
+| `subjects` / `classes` | P05 | id, institution_id FK, branch_id, academic_year_id (on classes), semester_id, code/name, credits/section |
+| `student_profiles` / `faculty_profiles` | P05 | id, user_id UNIQUE FK, institution_id FK, department_id, roll_no/prn or employee_code/title |
+| `enrolments` / `faculty_assignments` | P05 | id, institution_id FK, student_id/faculty_id, class_id, semester_id, subject_id (on faculty_assignments) |
+| `designations` / `user_designations` | PD-14 | scoped `HOD`/`DEAN`/`CLASS_COORDINATOR`/`PLACEMENT_COORDINATOR`/`OPPORTUNITIES_COORDINATOR` with institution/department/class scope and `revoked_at` |
 
 ## 5. Proposed module tables
 Listed per module in docs 13–27 and consolidated in doc 09.

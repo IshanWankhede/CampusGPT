@@ -152,7 +152,7 @@ jobs:
       - name: Run dedicated security regression test suite
         working-directory: backend
         run: |
-          pytest tests/test_auth_wp2.py tests/test_auth_wp4.py tests/test_rate_limit_wp5.py tests/test_refresh_token_wp6.py tests/test_rbac_and_schemas.py -v --tb=short
+          pytest tests/test_auth_wp2.py tests/test_auth_wp4.py tests/test_rate_limit_wp5.py tests/test_refresh_token_wp6.py tests/test_rbac_and_schemas.py tests/test_policies_p05.py tests/test_structure_p05.py -v --tb=short
 
   frontend-quality:
     name: Frontend Quality & Production Build

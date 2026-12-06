@@ -1,6 +1,6 @@
 # 12 — Role and Permission Matrix
 
-**Status:** PROPOSED (only role enum + `require_role` exist today). Legend: **S** self/own, **A** assigned scope, **ALL** scoped by institution/department, **—** none, **R** read, **W** write.
+**Status:** Centralized policy framework (`app/policies`) and `designations`/`user_designations` implemented in P05; module-specific rules expand incrementally in Stage 2+. Legend: **S** self/own, **A** assigned scope, **ALL** scoped by institution/department, **—** none, **R** read, **W** write.
 
 | Resource / action | STUDENT | FACULTY (approved) | ADMIN | Notes |
 |---|---|---|---|---|
@@ -42,10 +42,11 @@
 | Audit logs | — | — | ALL R | append-only |
 | System configuration, AI config | — | — | ALL W | |
 
-## Designations (PD-14, PROPOSED)
-HOD, Dean, Coordinator are stored as designation rows with a scope (department, institution, function). They add specific permissions to FACULTY users — for example HOD: department-level notices and analytics read; placement coordinator: manage placement opportunities. They never create a new role value.
+## Designations (PD-14 — IMPLEMENTED in P05, rev `0013`)
+HOD, Dean, Class Coordinator, Placement Coordinator, and Opportunities Coordinator are stored as `designations` and scoped `user_designations` rows (`institution_id`, `department_id`, `class_id`, `scope_label`, `revoked_at`). They add specific permissions to `FACULTY` and `ADMIN` users without creating new primary `UserRole` enum values.
 
 ## Enforcement requirements
-1. Every route declares its allowed roles and calls the matching policy.
-2. Tests cover every cell marked "—" with an expected 403/404.
-3. AI tools use the same policy functions as HTTP routes.
+1. Every route declares its allowed roles and calls the matching policy helper from `app/policies`.
+2. Pending-faculty `STUDENT` accounts are denied (`403`) on faculty APIs via `require_approved_faculty`.
+3. Tests cover every cross-role and cross-institution boundary with expected `401`/`403`/`404`.
+4. AI tools will reuse the same policy functions as HTTP routes.

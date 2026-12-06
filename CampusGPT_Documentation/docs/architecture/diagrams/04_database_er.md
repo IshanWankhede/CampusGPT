@@ -1,9 +1,22 @@
 # Diagram 04 — Database ER diagram
 
-**Status:** PROPOSED except USERS and OTP_VERIFICATIONS (PO-RV)
+**Status:** Foundation (WP0–WP11) and Stage 1 Academic Structure (P05, rev `0013`) **IMPLEMENTED**; Stage 2+ modules **PROPOSED**.
 
 ```mermaid
 erDiagram
+    INSTITUTIONS ||--o{ USERS : scopes
+    INSTITUTIONS ||--o{ DEPARTMENTS : owns
+    INSTITUTIONS ||--o{ ACADEMIC_YEARS : owns
+    INSTITUTIONS ||--o{ USER_DESIGNATIONS : scopes
+    DEPARTMENTS ||--o{ PROGRAMS : offers
+    DEPARTMENTS ||--o{ BRANCHES : houses
+    PROGRAMS ||--o{ BRANCHES : structures
+    ACADEMIC_YEARS ||--o{ SEMESTERS : contains
+    BRANCHES ||--o{ SUBJECTS : defines
+    SEMESTERS ||--o{ SUBJECTS : schedules
+    BRANCHES ||--o{ CLASSES : cohorts
+    ACADEMIC_YEARS ||--o{ CLASSES : runs
+    SEMESTERS ||--o{ CLASSES : terms
     USERS ||--o{ OTP_VERIFICATIONS : receives
     USERS ||--o{ ROLE_REQUESTS : requests
     USERS ||--o{ REFRESH_TOKENS : owns
@@ -11,12 +24,15 @@ erDiagram
     USERS ||--o{ AUDIT_LOGS : performs
     USERS ||--o| STUDENT_PROFILES : has
     USERS ||--o| FACULTY_PROFILES : has
+    USERS ||--o{ USER_DESIGNATIONS : holds
+    DESIGNATIONS ||--o{ USER_DESIGNATIONS : defines
     STUDENT_PROFILES ||--o{ ENROLMENTS : joins
     CLASSES ||--o{ ENROLMENTS : contains
-    SUBJECTS ||--o{ TIMETABLE_ENTRIES : scheduled_in
-    CLASSES ||--o{ TIMETABLE_ENTRIES : attends
     FACULTY_PROFILES ||--o{ FACULTY_ASSIGNMENTS : teaches
     SUBJECTS ||--o{ FACULTY_ASSIGNMENTS : covers
+    CLASSES ||--o{ FACULTY_ASSIGNMENTS : assigned_to
+    SUBJECTS ||--o{ TIMETABLE_ENTRIES : scheduled_in
+    CLASSES ||--o{ TIMETABLE_ENTRIES : attends
     TIMETABLE_ENTRIES ||--o{ ATTENDANCE_SESSIONS : opens
     ATTENDANCE_SESSIONS ||--o{ ATTENDANCE_RECORDS : has
     STUDENT_PROFILES ||--o{ ATTENDANCE_RECORDS : marked
@@ -44,4 +60,4 @@ erDiagram
     USERS ||--o{ VISUAL_BOARDS : draws
 ```
 
-Institution scoping (PD-07) is not drawn until decided. Only `users` and `otp_verifications` were previously observed.
+Institution scoping (PD-07 Option B) is active via `institutions` and `institution_id` foreign keys across all academic structure tables (`rev 0013`).

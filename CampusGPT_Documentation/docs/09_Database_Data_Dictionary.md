@@ -55,14 +55,21 @@ Column names for the existing tables below come from the audit and the migration
 - **`auth_attempts`** (WP5): id, action, identifier_hash, ip_hash, success, created_at; index (action, identifier_hash, created_at)
 - **`audit_logs`** (WP11): id, actor_id, action, target_type, target_id, outcome, ip_hash, request_id, metadata JSON, created_at (append-only)
 
-## Proposed academic structure
-- **`institutions`** (PD-07): id, name, college_code — only if multi-tenant is chosen
-- **`departments / branches / programs`** (P05): id, name, (institution_id per PD-07), parent keys
-- **`academic_years / semesters / terms`** (P05): id, label, starts_on, ends_on
-- **`subjects`** (P05): id, code, name, credits, branch_id, semester_id
-- **`classes`** (P05): id, name, branch_id, academic_year_id, semester_id
-- **`enrolments`** (P05): id, student_id, class_id, term_id; UNIQUE(student_id, class_id, term_id)
-- **`designations / user_designations`** (PD-14): configurable HOD/Dean/Coordinator scopes
+## Academic structure (IMPLEMENTED — P05, rev `0013`)
+- **`institutions`** (PD-07 Option B): `id`, `code` UNIQUE (`COEP`, `PICT`, `VIT`), `name`, `is_active`, `created_at`, `updated_at`; plus nullable `users.institution_id` FK
+- **`departments`** (P05): `id`, `institution_id` FK, `code`, `name`, `created_at`, `updated_at`; `UNIQUE(institution_id, code)`
+- **`programs`** (P05): `id`, `institution_id` FK, `department_id` FK, `code`, `name`, `duration_years`, `created_at`, `updated_at`; `UNIQUE(institution_id, code)`
+- **`branches`** (P05): `id`, `institution_id` FK, `department_id` FK, `program_id` FK, `code`, `name`, `created_at`, `updated_at`; `UNIQUE(institution_id, code)`
+- **`academic_years`** (P05): `id`, `institution_id` FK, `label`, `starts_on`, `ends_on`, `is_current`, `created_at`, `updated_at`; `UNIQUE(institution_id, label)`
+- **`semesters`** (P05): `id`, `institution_id` FK, `academic_year_id` FK, `number`, `label`, `starts_on`, `ends_on`, `is_current`, `created_at`, `updated_at`; `UNIQUE(institution_id, academic_year_id, number)`
+- **`subjects`** (P05): `id`, `institution_id` FK, `branch_id` FK, `semester_id` FK, `code`, `name`, `credits`, `created_at`, `updated_at`; `UNIQUE(institution_id, branch_id, semester_id, code)`
+- **`classes`** (P05): `id`, `institution_id` FK, `branch_id` FK, `academic_year_id` FK, `semester_id` FK, `name`, `section`, `created_at`, `updated_at`; `UNIQUE(institution_id, branch_id, semester_id, name)`
+- **`student_profiles`** (P05): `id`, `user_id` UNIQUE FK, `institution_id` FK, `department_id`, `program_id`, `branch_id`, `academic_year_id`, `semester_id`, `roll_no`, `prn`, `verified_at`, `created_at`, `updated_at`
+- **`faculty_profiles`** (P05): `id`, `user_id` UNIQUE FK, `institution_id` FK, `department_id`, `employee_code`, `title`, `created_at`, `updated_at`
+- **`enrolments`** (P05): `id`, `institution_id` FK, `student_id` FK, `class_id` FK, `semester_id` FK, `status`, `created_at`; `UNIQUE(student_id, class_id, semester_id)`
+- **`faculty_assignments`** (P05): `id`, `institution_id` FK, `faculty_id` FK, `subject_id` FK, `class_id` FK, `semester_id` FK, `created_at`; `UNIQUE(faculty_id, subject_id, class_id, semester_id)`
+- **`designations`** (PD-14): `id`, `code` UNIQUE (`HOD`, `DEAN`, `CLASS_COORDINATOR`, `PLACEMENT_COORDINATOR`, `OPPORTUNITIES_COORDINATOR`), `name`, `scope_type` (`INSTITUTION`\|`DEPARTMENT`\|`CLASS`\|`FUNCTION`), `description`, `created_at`
+- **`user_designations`** (PD-14): `id`, `institution_id` FK, `user_id` FK, `designation_id` FK, `department_id` FK, `class_id` FK, `scope_label`, `granted_by` FK, `granted_at`, `revoked_at`
 
 ## Proposed module tables
 - _Student Dashboard and Profile_ — student_profiles(id, user_id FK users, roll_no, prn, department_id, branch_id, program_id, academic_year_id, semester_id, contact JSON, verified_at, created_at)  

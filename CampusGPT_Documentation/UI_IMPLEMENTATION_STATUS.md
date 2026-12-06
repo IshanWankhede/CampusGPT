@@ -10,10 +10,10 @@ Dark mode only. Existing landing, sign-in and sign-up screens are preserved, not
 | Sign-in / sign-up (`AuthScreen.jsx`) | Existing — preserve | Implemented | Requires verification | Requires verification | logic wiring changes only (WP4/WP7) |
 | Forgot / reset password | Existing — preserve | Implemented | Requires verification | Requires verification | |
 | Verify email (`/auth/verify-email`) | Existing — possibly orphaned | Requires verification | — | — | PD-21 |
-| `/app` dashboard placeholder | Existing — replace in P05 | Placeholder | — | — | |
+| `/app` role dashboards (`/app/student`, `/app/faculty`, `/app/admin`) | Replaced placeholder in P05 | Implemented (empty states + real structure APIs) | Yes | Responsive sidebar/header shell | `StudentDashboardPage`, `FacultyDashboardPage`, `PendingFacultyScreen`, `AdminDashboardPage` |
 | `features/auth/AuthPage.jsx`, `features/landing/LandingPage.jsx` | Existing — apparently unused | Do not delete yet | — | — | D-07 |
-| Application shell (sidebar, header) | To implement (P04) | Not started | — | — | Lucide icons |
-| Design tokens and component library | To implement (P04) | Not started | — | — | doc 33 |
+| Application shell (sidebar, header) | P04 + P05 | Implemented | Yes | Keyboard focus + ARIA | Lucide icons, role-aware nav, pending-faculty isolation |
+| Design tokens and component library | P04 | Implemented | Yes | `color-scheme: dark` | `Primitives.jsx`, CSS variables in `index.css`, `/app/_ui` |
 | Student screens (incl. attendance verification, consent/enrolment, voice) | To implement (P05–P11, P15–P19, P22) | Not started | — | — | doc 34 |
 | Faculty screens | To implement (P20) | Not started | — | — | |
 | Admin screens | To implement (P21) | Not started | — | — | |

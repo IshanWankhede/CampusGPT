@@ -11,7 +11,7 @@ Routes and component names for new screens are **PROPOSED**; existing screens ar
 | Public | Google callback | `/auth/callback` | existing screen + `AuthContext` effect | /auth/google/exchange (WP4) | PARTIALLY IMPLEMENTED (PO-RV) |
 | Public | Forgot / reset password | `/auth/forgot-password, /auth/reset-password` | existing | /auth/* | IMPLEMENTED (PO-RV) (preserve) |
 | Public | Verify email | `/auth/verify-email` | existing (possibly orphaned, PD-21) | /auth/verify-otp | REQUIRES VERIFICATION |
-| Student | Dashboard | `/app/student` | DashboardPage | /students/me/dashboard | NOT IMPLEMENTED (placeholder `/app`) |
+| Student | Dashboard | `/app/student` | `StudentDashboardPage.jsx` | `/api/v1/structure/dashboard-summary`, `/api/v1/structure/my-enrolments` | IMPLEMENTED (P05 empty-state + real structure summary) |
 | Student | Profile | `/app/student/profile` | ProfilePage | /students/me | NOT IMPLEMENTED |
 | Student | Attendance | `/app/student/attendance` | AttendancePage | /attendance/me | NOT IMPLEMENTED |
 | Student | Timetable | `/app/student/timetable` | TimetablePage | /timetable/me | NOT IMPLEMENTED |
@@ -25,7 +25,7 @@ Routes and component names for new screens are **PROPOSED**; existing screens ar
 | Student | Internships and hackathons | `/app/student/opportunities` | OpportunityList | /opportunities | NOT IMPLEMENTED |
 | Student | Courses | `/app/student/courses` | CourseRecommendations | /courses/* | NOT IMPLEMENTED |
 | Student | Visual workspace | `/app/student/visual` | VisualWorkspace | /visual/* | NOT IMPLEMENTED |
-| Faculty | Dashboard | `/app/faculty` | FacultyDashboard | /faculty/me/dashboard | NOT IMPLEMENTED |
+| Faculty | Dashboard | `/app/faculty` | `FacultyDashboardPage.jsx` / `PendingFacultyScreen.jsx` | `/api/v1/structure/dashboard-summary`, `/api/v1/structure/my-assignments` | IMPLEMENTED (P05 empty-state + pending-faculty gate) |
 | Faculty | Classes and students | `/app/faculty/classes` | ClassList / ClassDetail | /faculty/me/classes | NOT IMPLEMENTED |
 | Faculty | Live attendance | `/app/faculty/attendance` | LiveSession | /attendance/sessions | NOT IMPLEMENTED |
 | Faculty | Assignments and evaluation | `/app/faculty/assignments` | AssignmentManager / Evaluator | /assignments, /submissions | NOT IMPLEMENTED |
@@ -33,7 +33,7 @@ Routes and component names for new screens are **PROPOSED**; existing screens ar
 | Faculty | Documents upload | `/app/faculty/documents` | DocumentManager | /documents | NOT IMPLEMENTED |
 | Faculty | Class analytics | `/app/faculty/analytics` | ClassAnalytics | /analytics/classes/{id} | NOT IMPLEMENTED |
 | Faculty | CampusGPT | `/app/faculty/chat` | ChatWorkspace | /ai/* | NOT IMPLEMENTED |
-| Admin | Dashboard | `/app/admin` | AdminDashboard | /admin/* | NOT IMPLEMENTED |
+| Admin | Dashboard | `/app/admin` | `AdminDashboardPage.jsx` | `/api/v1/structure/dashboard-summary`, `/api/v1/admin/role-requests` | IMPLEMENTED (P05 empty-state + real structure counts + role review) |
 | Admin | Role requests | `/app/admin/role-requests` | RoleRequestQueue | /admin/role-requests | NOT IMPLEMENTED (API in WP2) |
 | Admin | Users, students, faculty | `/app/admin/users` | UserTable | /admin/users | NOT IMPLEMENTED |
 | Admin | Academic structure | `/app/admin/structure` | StructureManager | /admin/* | NOT IMPLEMENTED |

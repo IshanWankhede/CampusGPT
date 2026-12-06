@@ -1,19 +1,20 @@
 # ADR-022 — Multi-college data isolation strategy
 
-- **Status:** PENDING APPROVAL (PD-07)
-- **Implementation status:** Pending
+- **Status:** APPROVED (PD-07 — Option B, 2026-12-06)
+- **Implementation status:** Implemented in P05 (migration 0013 + `app/policies`)
 
 ## Context
-Multi-college login exists; no tenant model or isolation design exists.
+Multi-college login (`COEP`, `PICT`, `VIT`) exists on `users.college`; academic modules require strict multi-tenant data boundaries.
 
 ## Decision
-Undecided. Options: attribute-only; `institution_id` on academic tables; drop multi-college. Until decided, new tables must allow adding an institution key additively.
+Introduce a canonical `institutions` table (`id`, `code`, `name`, `is_active`) and enforce `institution_id` foreign-key scoping across all academic structure and module tables, with nullable additive `users.institution_id` backfilled from `users.college`. Global administrators (`institution_id IS NULL`) manage across institutions; scoped users and admins are restricted to their resolved `institution_id` via `app.policies.core.assert_institution_access`.
 
 ## Alternatives considered
-- See options
+- Attribute-only (`users.college` string/enum only)
+- Drop multi-college support
 
 ## Consequences
-Decision affects every academic table.
+Every academic table created in Stage 1–2 carries an indexed `institution_id` FK and enforces tenant boundaries at the policy/service layer.
 
 ## Security implications
-Wrong isolation could leak records across institutions.
+Cross-institution reads or writes fail closed with HTTP 403 Forbidden in `app/policies`.
