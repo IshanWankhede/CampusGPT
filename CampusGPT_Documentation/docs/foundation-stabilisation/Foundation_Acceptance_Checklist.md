@@ -22,6 +22,6 @@ Stage 0 is complete only when **every** box is ticked by the owner with evidence
 | 16 | Structured logs redact secrets; audit events recorded (WP11) | redaction test | ☑ |
 | 17 | Regression checklist fully executed (step 17) | filled checklist | ☑ |
 | 18 | Security verification found no open critical/high issue (step 18) | report | ☑ |
-| 19 | Pending decisions needed for Stage 1 answered (PD-07, PD-13, PD-14) | owner note | ☐ |
+| 19 | Pending decisions needed for Stage 1 answered (PD-07, PD-13, PD-14) | owner note | ☑ |
 
-Sign-off: ____________________ Date: __________
+Sign-off: Owner (via interactive approval) Date: 2026-12-06

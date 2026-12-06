@@ -88,17 +88,11 @@ Detail for every open decision. The one-page register is `DECISION_REGISTER.md`;
 
 ### PD-07 — Multi-college data isolation
 
-- **Status:** PENDING
+- **Status:** APPROVED (2026-12-06 — Option B)
 - **Question:** Single institution with a `college` attribute, or true multi-tenant isolation?
-- **Why it matters:** Every academic table either carries an institution key or does not; retrofitting is costly. Multi-college login exists in the previously observed code.
-- **Options:** (a) attribute only; (b) `institution_id` on academic tables; (c) drop multi-college
-- **Existing documented default (provisional/temporary):** None adopted; design tables so an institution key can be added additively
-- **Recommended direction:** Evaluate (b) with P02 findings
+- **Resolution:** Option B approved by owner — introduce an `institutions` table (`id`, `code`, `name`, `email_domains`, `is_active`, timestamps) and enforce `institution_id` FK scoping on academic structure and module tables, seeded/backfilled from existing `users.college` values (`COEP`, `PICT`, `VIT`).
 - **Dependencies:** P02 audit
-- **Implementation that is blocked:** **P05 and every later academic table** — must be resolved before P05
-- **What must happen before approval:** Owner reviews the P02 impact report and chooses
-- **Risks:** Wrong choice can leak or strand data across institutions
-- **Can unrelated work proceed?** Stage 0 and P03–P04 yes; P05 onward no
+- **Implementation:** P05 schema + `policies` institution-scoping helpers.
 
 ### PD-08 — Backend linter for CI
 
@@ -166,31 +160,19 @@ Detail for every open decision. The one-page register is `DECISION_REGISTER.md`;
 
 ### PD-13 — Institutional data import
 
-- **Status:** PENDING
+- **Status:** APPROVED (2026-12-06)
 - **Question:** How are real records loaded and linked to users (roll number, PRN)?
-- **Why it matters:** `users` lacks academic identity fields in the previously observed schema.
-- **Options:** Admin entry / CSV import / institutional integration
-- **Existing documented default (provisional/temporary):** Admin CSV import with dry-run
-- **Recommended direction:** CSV import
+- **Resolution:** Admin CSV import with dry-run validation approved by owner for P06/P21.
 - **Dependencies:** P05 structure
-- **Implementation that is blocked:** P06 (and P21 import wizard)
-- **What must happen before approval:** Owner provides the data source and format
-- **Risks:** Account-to-student mismatches
-- **Can unrelated work proceed?** Yes until P06
+- **Implementation:** Scheduled for P06 / P21 import wizard.
 
 ### PD-14 — Designation and permission model
 
-- **Status:** PENDING
+- **Status:** APPROVED (2026-12-06)
 - **Question:** How are HOD, Dean and Coordinator modelled?
-- **Why it matters:** They must be configurable without new primary roles.
-- **Options:** Designation → permission-set mapping with scopes
-- **Existing documented default (provisional/temporary):** Roles stay ADMIN/FACULTY/STUDENT; designations add scoped permissions
-- **Recommended direction:** Designation rows with scope (department/institution/function)
+- **Resolution:** Primary roles remain `ADMIN`, `FACULTY`, `STUDENT`; introduce `designations` and `user_designations` tables with scoped assignment (`department`/`institution`/`function`) checked via centralized policy helpers.
 - **Dependencies:** P02 audit
-- **Implementation that is blocked:** **P05 and P10 notice targeting** — must be resolved before P05
-- **What must happen before approval:** Owner approves the permission sets
-- **Risks:** Over-complex permissions
-- **Can unrelated work proceed?** Stage 0 and P03–P04 yes; P05 onward no
+- **Implementation:** P05 `policies` package + `designations` / `user_designations` schema.
 
 ### PD-15 — Actual institutional email domains
 
